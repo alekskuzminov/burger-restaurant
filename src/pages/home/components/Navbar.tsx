@@ -20,14 +20,14 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const handleNav = (href: string, external?: boolean) => {
     setMenuOpen(false);
     if (external) {
-      window.open(href, "_blank");
+      window.open(href, "_blank", "noopener");
       return;
     }
     const targetId = href.startsWith("#") ? href : `#${href}`;
@@ -39,7 +39,7 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#1A1A1A]/8 shadow-sm"
+          ? "bg-cream/95 backdrop-blur-md border-b border-dark/8 shadow-sm"
           : "bg-transparent"
       }`}
       style={{ height: "80px" }}
@@ -48,7 +48,7 @@ export default function Navbar() {
         {/* Logo */}
         <a href="/" className="flex items-center gap-3 cursor-pointer">
           <img
-            src="https://static.readdy.ai/image/256c1827c8dbb947fa0f657e67320584/1a33c16c8ca4691cf0145a00aaf4d581.png"
+            src="/assets/logo-byrger-lg-white1.png"
             alt="Brauhaus Logo"
             className="h-16 w-auto object-contain"
           />
@@ -61,18 +61,16 @@ export default function Navbar() {
               key={link.label}
               onClick={() => handleNav(link.href, link.external)}
               className={`text-xs font-medium tracking-wide transition-colors duration-200 relative group cursor-pointer whitespace-nowrap ${
-                scrolled ? "text-[#1A1A1A]" : "text-[#FAF8F5]"
+                scrolled ? "text-dark" : "text-cream"
               }`}
-              style={{ fontFamily: "'Inter', sans-serif" }}
             >
               {link.label}
-              <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-[#B87333] transition-all duration-300 group-hover:w-full" />
+              <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-copper transition-all duration-300 group-hover:w-full" />
             </button>
           ))}
           <button
             onClick={() => handleNav("#contact")}
-            className="ml-4 px-5 py-2.5 bg-[#B87333] text-white text-xs font-medium tracking-wide rounded-md hover:bg-[#a06828] transition-colors duration-200 cursor-pointer whitespace-nowrap"
-            style={{ fontFamily: "'Inter', sans-serif" }}
+            className="ml-4 px-5 py-2.5 bg-copper text-white text-xs font-medium tracking-wide rounded-md hover:bg-copper-dark transition-colors duration-200 cursor-pointer whitespace-nowrap"
           >
             {t("nav.zablokat_stol")}
           </button>
@@ -83,28 +81,27 @@ export default function Navbar() {
           className="xl:hidden flex items-center justify-center w-10 h-10 cursor-pointer"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
         >
-          <i className={`text-xl ${scrolled ? "text-[#1A1A1A]" : "text-[#FAF8F5]"} ${menuOpen ? "ri-close-line" : "ri-menu-3-line"}`} />
+          <i className={`text-xl ${scrolled ? "text-dark" : "text-cream"} ${menuOpen ? "ri-close-line" : "ri-menu-3-line"}`} />
         </button>
       </div>
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="xl:hidden bg-[#FAF8F5] border-t border-[#1A1A1A]/10 px-6 py-6 flex flex-col gap-5 overflow-y-auto max-h-[calc(100vh-80px)]">
+        <div className="xl:hidden bg-cream border-t border-dark/10 px-6 py-6 flex flex-col gap-5 overflow-y-auto max-h-[calc(100vh-80px)]">
           {navLinks.map((link) => (
             <button
               key={link.label}
               onClick={() => handleNav(link.href, link.external)}
-              className="text-left text-base font-medium text-[#1A1A1A] tracking-wide cursor-pointer whitespace-nowrap"
-              style={{ fontFamily: "'Inter', sans-serif" }}
+              className="text-left text-base font-medium text-dark tracking-wide cursor-pointer whitespace-nowrap"
             >
               {link.label}
             </button>
           ))}
           <button
             onClick={() => handleNav("#contact")}
-            className="mt-2 px-5 py-3 bg-[#B87333] text-white text-sm font-medium tracking-wide rounded-md cursor-pointer whitespace-nowrap text-center"
-            style={{ fontFamily: "'Inter', sans-serif" }}
+            className="mt-2 px-5 py-3 bg-copper text-white text-sm font-medium tracking-wide rounded-md cursor-pointer whitespace-nowrap text-center"
           >
              {t("nav.zablokat_stol")}
           </button>

@@ -7,10 +7,12 @@ export default function HeroSection() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (parallaxRef.current) {
-        const scrollY = window.scrollY;
-        parallaxRef.current.style.transform = `translateY(${scrollY * 0.35}px)`;
-      }
+      requestAnimationFrame(() => {
+        if (parallaxRef.current) {
+          const scrollY = window.scrollY;
+          parallaxRef.current.style.transform = `translateY(${scrollY * 0.35}px)`;
+        }
+      });
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -55,10 +57,9 @@ export default function HeroSection() {
         <div className="max-w-[700px]">
           {/* Label */}
           <div className="flex items-center gap-3 mb-8">
-            <span className="w-8 h-px bg-[#B87333]" />
+            <span className="w-8 h-px bg-copper" />
             <span
-              className="text-[#B87333] text-xs tracking-[0.25em] uppercase font-medium"
-              style={{ fontFamily: "'Inter', sans-serif" }}
+              className="text-copper text-xs tracking-[0.25em] uppercase font-medium"
             >
               {t("hero.label")}
             </span>
@@ -66,9 +67,8 @@ export default function HeroSection() {
 
           {/* Headline */}
           <h1
-            className="text-[#FAF8F5] leading-[1.1] mb-6 drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)]"
+            className="font-serif text-cream leading-[1.1] mb-6 drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)]"
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
               fontSize: "clamp(52px, 7vw, 88px)",
               fontWeight: 500,
             }}
@@ -80,8 +80,8 @@ export default function HeroSection() {
 
           {/* Subheadline */}
           <p
-            className="text-[#FAF8F5]/90 text-lg leading-relaxed mb-10 max-w-[540px] drop-shadow-[0_1px_5px_rgba(0,0,0,0.2)]"
-            style={{ fontFamily: "'Inter', sans-serif", fontWeight: 300 }}
+            className="text-cream/90 text-lg leading-relaxed mb-10 max-w-[540px] drop-shadow-[0_1px_5px_rgba(0,0,0,0.2)]"
+            style={{ fontWeight: 300 }}
           >
             {t("hero.subtitle")}
           </p>
@@ -90,14 +90,13 @@ export default function HeroSection() {
           <div className="flex flex-col sm:flex-row gap-4">
             <button
               onClick={handleReserve}
-              className="min-w-[220px] px-8 py-4 bg-[#B87333] text-white text-sm font-medium tracking-wide rounded-md hover:bg-[#a06828] transition-all duration-300 cursor-pointer whitespace-nowrap"
-              style={{ fontFamily: "'Inter', sans-serif" }}
+              className="min-w-[220px] px-8 py-4 bg-copper text-white text-sm font-medium tracking-wide rounded-md hover:bg-copper-dark transition-all duration-300 cursor-pointer whitespace-nowrap"
             >
               {t("hero.cta_reserve")}
             </button>
             <button
               onClick={handleMenu}
-              className="min-w-[220px] px-8 py-4 border border-[#FAF8F5]/50 text-[#FAF8F5] text-sm font-medium tracking-wide rounded-md hover:border-[#FAF8F5] hover:bg-white/10 transition-all duration-300 cursor-pointer whitespace-nowrap"
+              className="min-w-[220px] px-8 py-4 border border-cream/50 text-cream text-sm font-medium tracking-wide rounded-md hover:border-cream hover:bg-white/10 transition-all duration-300 cursor-pointer whitespace-nowrap"
               style={{ fontFamily: "'Inter', sans-serif" }}
             >
               {t("hero.cta_explore")}
@@ -109,12 +108,11 @@ export default function HeroSection() {
       {/* Scroll indicator */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10">
         <span
-          className="text-[#FAF8F5]/50 text-[10px] tracking-[0.2em] uppercase"
-          style={{ fontFamily: "'Inter', sans-serif" }}
+          className="text-cream/50 text-[10px] tracking-[0.2em] uppercase"
         >
           {t("hero.scroll")}
         </span>
-        <div className="w-px h-10 bg-gradient-to-b from-[#B87333] to-transparent animate-pulse" />
+        <div className="w-px h-10 bg-gradient-to-b from-copper to-transparent animate-pulse" />
       </div>
     </section>
   );

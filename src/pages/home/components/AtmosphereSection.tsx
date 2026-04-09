@@ -8,22 +8,22 @@ export default function AtmosphereSection() {
 
   const atmosphereImages = [
     {
-      src: "https://readdy.ai/api/search-image?query=European%20brauhaus%20interior%20wide%20hall%20view%2C%20solid%20dark%20wooden%20tables%20set%20with%20white%20plates%20and%20wine%20glasses%2C%20cream%20arched%20walls%2C%20warm%20amber%20pendant%20lights%2C%20traditional%20wooden%20chairs%2C%20architectural%20photography%2C%20editorial%20hospitality%2C%20soft%20warm%20tones%2C%20no%20people&width=800&height=1100&seq=atm001&orientation=portrait",
+      src: "/warmth_in_every_detail/main_home.jpg",
       alt: "Brauhaus main hall — arched walls and warm amber light",
       caption: t("atmosphere.captions.hall"),
     },
     {
-      src: "https://readdy.ai/api/search-image?query=German%20wirtshaus%20wooden%20staircase%20with%20turned%20balusters%2C%20dark%20oak%20handrail%2C%20cream%20plaster%20walls%2C%20warm%20interior%20lighting%2C%20architectural%20detail%2C%20traditional%20European%20restaurant%2C%20editorial%20photography&width=700&height=520&seq=atm002&orientation=landscape",
+      src: "/warmth_in_every_detail/legacy_and_craftsmanship.jpg",
       alt: "Brauhaus staircase — hand-crafted wooden balusters",
       caption: t("atmosphere.captions.heritage"),
     },
     {
-      src: "https://readdy.ai/api/search-image?query=traditional%20European%20restaurant%20table%20setting%20close%20up%2C%20white%20ceramic%20plates%2C%20folded%20linen%20napkins%2C%20wine%20glasses%2C%20wooden%20table%20surface%2C%20warm%20candlelight%2C%20intimate%20dining%20atmosphere%2C%20editorial%20food%20photography&width=700&height=520&seq=atm003&orientation=landscape",
+      src: "/warmth_in_every_detail/evening_service.jpg",
       alt: "Table setting — white plates and linen napkins",
       caption: t("atmosphere.captions.set"),
     },
     {
-      src: "https://readdy.ai/api/search-image?query=brauhaus%20interior%20architectural%20detail%2C%20wooden%20beam%20ceiling%20with%20warm%20pendant%20lights%2C%20cream%20plaster%20arched%20alcove%2C%20antler%20wall%20decoration%2C%20amber%20glow%2C%20traditional%20European%20pub%20atmosphere%2C%20editorial%20photography&width=600&height=700&seq=atm004&orientation=portrait",
+      src: "/warmth_in_every_detail/architectural_soul.jpg",
       alt: "Architectural detail — wooden beams and arched alcove",
       caption: t("atmosphere.captions.soul"),
     },
@@ -39,25 +39,21 @@ export default function AtmosphereSection() {
   }, []);
 
   return (
-    <section id="atmosphere" ref={ref} className="bg-[#FAF8F5] py-24 px-6 md:px-10">
+    <section id="atmosphere" ref={ref} className="bg-cream py-24 px-6 md:px-10">
       <div className="max-w-[1400px] mx-auto">
         {/* Header */}
         <div
           className={`mb-16 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
         >
           <div className="flex items-center gap-3 mb-5">
-            <span className="w-2 h-2 rounded-full bg-[#B87333]" />
-            <span
-              className="text-[#B87333] text-xs tracking-[0.25em] uppercase"
-              style={{ fontFamily: "'Inter', sans-serif" }}
-            >
+            <span className="w-2 h-2 rounded-full bg-copper" />
+            <span className="text-copper text-xs tracking-[0.25em] uppercase">
               {t("atmosphere.label")}
             </span>
           </div>
           <h2
-            className="text-[#1A1A1A] max-w-[520px]"
+            className="font-serif text-dark max-w-[520px]"
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
               fontSize: "clamp(36px, 4.5vw, 56px)",
               fontWeight: 500,
               lineHeight: 1.15,
@@ -77,13 +73,11 @@ export default function AtmosphereSection() {
             <img
               src={atmosphereImages[0].src}
               alt={atmosphereImages[0].alt}
+              loading="lazy"
               className="w-full h-full object-cover object-top hover:scale-[1.03] transition-transform duration-700"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/40 to-transparent" />
-            <span
-              className="absolute bottom-5 left-5 text-white/80 text-xs tracking-[0.15em] uppercase"
-              style={{ fontFamily: "'Inter', sans-serif" }}
-            >
+            <div className="absolute inset-0 bg-gradient-to-t from-dark/40 to-transparent" />
+            <span className="absolute bottom-5 left-5 text-white/80 text-xs tracking-[0.15em] uppercase">
               {atmosphereImages[0].caption}
             </span>
           </div>
@@ -99,13 +93,11 @@ export default function AtmosphereSection() {
                 <img
                   src={img.src}
                   alt={img.alt}
+                  loading="lazy"
                   className="w-full h-full object-cover object-top hover:scale-[1.03] transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/35 to-transparent" />
-                <span
-                  className="absolute bottom-4 left-4 text-white/80 text-xs tracking-[0.15em] uppercase"
-                  style={{ fontFamily: "'Inter', sans-serif" }}
-                >
+                <div className="absolute inset-0 bg-gradient-to-t from-dark/35 to-transparent" />
+                <span className="absolute bottom-4 left-4 text-white/80 text-xs tracking-[0.15em] uppercase">
                   {img.caption}
                 </span>
               </div>
@@ -121,13 +113,11 @@ export default function AtmosphereSection() {
               <img
                 src={atmosphereImages[3].src}
                 alt={atmosphereImages[3].alt}
+                loading="lazy"
                 className="w-full h-full object-cover object-top hover:scale-[1.03] transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/35 to-transparent" />
-              <span
-                className="absolute bottom-4 left-4 text-white/80 text-xs tracking-[0.15em] uppercase"
-                style={{ fontFamily: "'Inter', sans-serif" }}
-              >
+              <div className="absolute inset-0 bg-gradient-to-t from-dark/35 to-transparent" />
+              <span className="absolute bottom-4 left-4 text-white/80 text-xs tracking-[0.15em] uppercase">
                 {atmosphereImages[3].caption}
               </span>
             </div>
@@ -139,7 +129,7 @@ export default function AtmosphereSection() {
             >
               <p
                 className="text-[#666] text-base leading-[1.8] mb-5"
-                style={{ fontFamily: "'Inter', sans-serif", fontWeight: 300 }}
+                style={{ fontWeight: 300 }}
               >
                 {t("atmosphere.text")}
               </p>
@@ -148,8 +138,7 @@ export default function AtmosphereSection() {
                   const el = document.querySelector("#gallery");
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="flex items-center gap-2 text-[#B87333] text-sm font-medium tracking-wide cursor-pointer whitespace-nowrap group"
-                style={{ fontFamily: "'Inter', sans-serif" }}
+                className="flex items-center gap-2 text-copper text-sm font-medium tracking-wide cursor-pointer whitespace-nowrap group"
               >
                 {t("atmosphere.more")}
                 <i className="ri-arrow-right-line transition-transform duration-200 group-hover:translate-x-1" />

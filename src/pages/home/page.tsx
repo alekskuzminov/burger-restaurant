@@ -9,7 +9,7 @@ import Footer from "./components/Footer";
 
 export default function Home() {
   return (
-    <main className="w-full overflow-x-hidden" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <main className="w-full overflow-x-hidden font-sans">
       <Navbar />
       <HeroSection />
       <PositioningSection />
