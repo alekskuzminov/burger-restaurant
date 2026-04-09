@@ -90,14 +90,14 @@ export default function HeroSection() {
           <div className="flex flex-col sm:flex-row gap-4">
             <button
               onClick={handleReserve}
-              className="px-8 py-4 bg-[#B87333] text-white text-sm font-medium tracking-wide rounded-md hover:bg-[#a06828] transition-all duration-300 cursor-pointer whitespace-nowrap"
+              className="min-w-[220px] px-8 py-4 bg-[#B87333] text-white text-sm font-medium tracking-wide rounded-md hover:bg-[#a06828] transition-all duration-300 cursor-pointer whitespace-nowrap"
               style={{ fontFamily: "'Inter', sans-serif" }}
             >
               {t("hero.cta_reserve")}
             </button>
             <button
               onClick={handleMenu}
-              className="px-8 py-4 border border-[#FAF8F5]/50 text-[#FAF8F5] text-sm font-medium tracking-wide rounded-md hover:border-[#FAF8F5] hover:bg-white/10 transition-all duration-300 cursor-pointer whitespace-nowrap"
+              className="min-w-[220px] px-8 py-4 border border-[#FAF8F5]/50 text-[#FAF8F5] text-sm font-medium tracking-wide rounded-md hover:border-[#FAF8F5] hover:bg-white/10 transition-all duration-300 cursor-pointer whitespace-nowrap"
               style={{ fontFamily: "'Inter', sans-serif" }}
             >
               {t("hero.cta_explore")}
