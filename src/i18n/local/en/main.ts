@@ -37,7 +37,7 @@ export default {
     "title_2": "in Vladimir",
     "subtitle": "Bürger Restaurant is a piece of Bavaria in the heart of Vladimir. Honest food, craft beer on tap, and genuine hospitality.",
     "cta_reserve": "Reserve a Table",
-    "cta_explore": "Explore Interior",
+    "cta_explore": "MENU",
     "scroll": "Scroll Down"
   },
   "atmosphere": {

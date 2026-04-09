@@ -21,8 +21,8 @@ export default function HeroSection() {
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
-  const handleAtmosphere = () => {
-    const el = document.querySelector("#atmosphere");
+  const handleMenu = () => {
+    const el = document.querySelector("#drinks");
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -96,7 +96,7 @@ export default function HeroSection() {
               {t("hero.cta_reserve")}
             </button>
             <button
-              onClick={handleAtmosphere}
+              onClick={handleMenu}
               className="px-8 py-4 border border-[#FAF8F5]/50 text-[#FAF8F5] text-sm font-medium tracking-wide rounded-md hover:border-[#FAF8F5] hover:bg-white/10 transition-all duration-300 cursor-pointer whitespace-nowrap"
               style={{ fontFamily: "'Inter', sans-serif" }}
             >
